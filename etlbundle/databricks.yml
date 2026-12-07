@@ -1,0 +1,43 @@
+# This is a Declarative Automation Bundle definition for etlbundle.
+# See https://docs.databricks.com/dev-tools/bundles/index.html for documentation.
+bundle:
+  name: etlbundle
+  uuid: fd7770c8-c905-4eaf-957f-e50f8c9e08cc
+
+include:
+  - resources/*.yml
+
+# Variable declarations. These variables are assigned in the dev/prod targets below.
+variables:
+  catalog:
+    description: The catalog to use
+  schema:
+    description: The schema to use
+
+targets:
+  dev:
+    # The default target uses 'mode: development' to create a development copy.
+    # - Deployed resources get prefixed with '[dev my_user_name]'
+    # - Any job schedules and triggers are paused by default.
+    # See also https://docs.databricks.com/dev-tools/bundles/deployment-modes.html.
+    mode: development
+    default: true
+    workspace:
+      host: https://dbc-8e1e7d14-4287.cloud.databricks.com
+    variables:
+      catalog: sandbox
+      schema: dev
+    presets:
+      artifacts_dynamic_version: true
+  prod:
+    mode: production
+    workspace:
+      host: https://dbc-8e1e7d14-4287.cloud.databricks.com
+      # We explicitly deploy to /Workspace/Users/maximo.ibanez@outlook.com.ar to make sure we only have a single copy.
+      root_path: /Workspace/Users/maximo.ibanez@outlook.com.ar/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      catalog: sandbox
+      schema: prod
+    permissions:
+      - user_name: maximo.ibanez@outlook.com.ar
+        level: CAN_MANAGE
