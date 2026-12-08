@@ -46,7 +46,7 @@ resources:
         
       schedule: 
         quartz_cron_expression: '0 0 * * * ?'
-        pause_status: 'UNPAUSED'
+        pause_status: 'PAUSED'
         timezone_id:  'UTC'
       queue:
         enabled: true
