@@ -45,7 +45,7 @@ resources:
             source: WORKSPACE
         
       schedule: 
-        quartz_cron_expression: '0 * * * *'
+        quartz_cron_expression: '0 0 * * * ?'
         pause_status: 'UNPAUSED'
         timezone_id:  'UTC'
       queue:
