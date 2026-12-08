@@ -1,7 +1,7 @@
 resources:
   jobs:
     etl_pipeline:
-      name: "ETL - NUEVA RAMA-  pipeline - ${bundle.target}"
+      name: "ETL - PROD -  pipeline - ${bundle.target}"
       tasks:
         - task_key: for
           for_each_task:
